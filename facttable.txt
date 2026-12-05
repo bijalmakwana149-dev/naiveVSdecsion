@@ -1,0 +1,236 @@
+1. Aim
+To construct and implement Fact and Dimension Tables for the GlobalGadgets Sales Analysis case study using WEKA.
+2. Understand what we are creating
+We will create:
+1. FACT_SALES
+
+Stores transaction measures and foreign keys
+
+2. DIM_PRODUCT
+
+Product name, category, brand
+
+
+3. DIM_CUSTOMER
+
+Customer name, gender, age
+
+
+4. DIM_TIME
+
+Date, month, year
+
+
+5. DIM_LOCATION
+
+City, state, country
+
+
+
+One Fact Table and four Dimension Tables.
+Remember:
+- Fact Table = What happened? (sales, quantity, profit)
+- Dimension Table = Who, what, where and when?
+3. Construct the tables
+A. Fact Table – FACT_SALES
+Column	Type	Key
+Sales_ID	Numeric	PK
+Product_ID	String	FK
+Customer_ID	String	FK
+Time_ID	String	FK
+Location_ID	String	FK
+Quantity	Numeric	Measure
+Sales_Amount	Numeric	Measure
+Profit	Numeric	Measure
+
+B. Dimension Tables
+DIM_PRODUCT
+Product_ID (PK)	Product_Name	Category	Brand
+P01	Laptop	Electronics	Dell
+P02	Mobile	Electronics	Samsung
+P03	Headphones	Accessories	Sony
+
+DIM_CUSTOMER
+Customer_ID (PK)	Customer_Name	Gender	Age
+C01	Rahul	Male	22
+C02	Priya	Female	25
+C03	Amit	Male	28
+
+DIM_TIME
+Time_ID (PK)	Date	Month	Year
+T01	01-01-2026	January	2026
+T02	02-01-2026	January	2026
+T03	03-02-2026	February	2026
+
+DIM_LOCATION
+Location_ID (PK)	City	State	Country
+L01	Mumbai	Maharashtra	India
+L02	Pune	Maharashtra	India
+L03	Delhi	Delhi	India
+
+4. Implementation in WEKA – Step by Step
+We will create five separate ARFF files using Notepad and load them into WEKA one by one.
+Step 1: Create FACT_SALES.arff
+1. Open Notepad.
+2. Copy the following code.
+3. Save as FACT_SALES.arff.
+4. Select Save as type → All Files.
+
+@relation FACT_SALES
+
+@attribute Sales_ID numeric
+@attribute Product_ID {P01,P02,P03}
+@attribute Customer_ID {C01,C02,C03}
+@attribute Time_ID {T01,T02,T03}
+@attribute Location_ID {L01,L02,L03}
+@attribute Quantity numeric
+@attribute Sales_Amount numeric
+@attribute Profit numeric
+
+@data
+1,P01,C01,T01,L01,2,100000,15000
+2,P02,C02,T01,L02,3,60000,9000
+3,P03,C03,T03,L03,5,25000,5000
+4,P01,C02,T03,L01,1,50000,7500
+5,P02,C01,T03,L03,2,40000,6000
+6,P03,C03,T02,L02,4,20000,4000
+7,P01,C03,T01,L03,3,150000,22500
+8,P02,C02,T02,L01,1,20000,3000
+
+
+
+Step 2: Create DIM_PRODUCT.arff
+Save as DIM_PRODUCT.arff.
+
+@relation DIM_PRODUCT
+
+@attribute Product_ID {P01,P02,P03}
+@attribute Product_Name {Laptop,Mobile,Headphones}
+@attribute Category {Electronics,Accessories}
+@attribute Brand {Dell,Samsung,Sony}
+
+@data
+P01,Laptop,Electronics,Dell
+P02,Mobile,Electronics,Samsung
+P03,Headphones,Accessories,Sony
+
+
+
+Step 3: Create DIM_CUSTOMER.arff
+Save as DIM_CUSTOMER.arff.
+
+@relation DIM_CUSTOMER
+
+@attribute Customer_ID {C01,C02,C03}
+@attribute Customer_Name {Rahul,Priya,Amit}
+@attribute Gender {Male,Female}
+@attribute Age numeric
+
+@data
+C01,Rahul,Male,22
+C02,Priya,Female,25
+C03,Amit,Male,28
+
+
+
+Step 4: Create DIM_TIME.arff
+Save as DIM_TIME.arff.
+
+@relation DIM_TIME
+
+@attribute Time_ID {T01,T02,T03}
+@attribute Date string
+@attribute Month {January,February}
+@attribute Year numeric
+
+@data
+T01,01-01-2026,January,2026
+T02,02-01-2026,January,2026
+T03,03-02-2026,February,2026
+
+
+
+Step 5: Create DIM_LOCATION.arff
+Save as DIM_LOCATION.arff.
+
+@relation DIM_LOCATION
+
+@attribute Location_ID {L01,L02,L03}
+@attribute City {Mumbai,Pune,Delhi}
+@attribute State {Maharashtra,Delhi}
+@attribute Country {India}
+
+@data
+L01,Mumbai,Maharashtra,India
+L02,Pune,Maharashtra,India
+L03,Delhi,Delhi,India
+
+
+
+
+5. Load all tables in WEKA
+
+
+
+
+
+
+
+
+blogs.tuni.fi
+
+
+Follow these steps for each of the five files:
+1. Open WEKA Explorer.
+2. Go to the Preprocess tab.
+3. Click Open file.
+4. Select FACT_SALES.arff.
+5. Verify the attributes and instances.
+6. Repeat for all four dimension files.
+Expected output:
+File	Instances	Attributes
+FACT_SALES	8	8
+DIM_PRODUCT	3	4
+DIM_CUSTOMER	3	4
+DIM_TIME	3	4
+DIM_LOCATION	3	4
+
+Implementation complete
+Important: WEKA loads and analyses these files individually. The PK–FK relationships are represented through matching IDs; WEKA does not automatically enforce relational database constraints.
+6. Draw this diagram in your practical journal
+FACT_SALES
+
+Sales_ID (PK), Product_ID (FK), Customer_ID (FK), Time_ID (FK), Location_ID (FK), Quantity, Sales_Amount, Profit
+
+DIM_PRODUCT
+
+Product_ID (PK), Product_Name, Category, Brand
+
+
+DIM_CUSTOMER
+
+Customer_ID (PK), Customer_Name, Gender, Age
+
+
+DIM_TIME
+
+Time_ID (PK), Date, Month, Year
+
+
+DIM_LOCATION
+
+Location_ID (PK), City, State, Country
+
+
+
+Draw one-to-many relationships from each dimension table towards FACT_SALES.
+7. Practical journal – Theory and Result
+Theory:
+
+Fact tables contain numerical measures related to business transactions, whereas dimension tables contain descriptive information used to analyse facts from different perspectives.
+
+In the GlobalGadgets case study, FACT_SALES stores sales transactions, while DIM_PRODUCT, DIM_CUSTOMER, DIM_TIME and DIM_LOCATION provide descriptive information.
+
+Result:
+
+Successfully constructed and implemented one Fact Table and four Dimension Tables for the GlobalGadgets Sales Analysis case study using WEKA. The datasets were created in ARFF format and loaded successfully for analysis.
