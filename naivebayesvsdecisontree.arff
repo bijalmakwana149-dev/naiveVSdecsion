@@ -1,0 +1,202 @@
+# Experiment 5: Naïve Bayes vs Decision Tree (J48) in WEKA
+
+@relation weather
+
+@attribute outlook {sunny,overcast,rainy}
+@attribute temperature {hot,mild,cool}
+@attribute humidity {high,normal}
+@attribute windy {TRUE,FALSE}
+@attribute play {yes,no}
+
+@data
+sunny,hot,high,FALSE,no
+sunny,hot,high,TRUE,no
+overcast,hot,high,FALSE,yes
+rainy,mild,high,FALSE,yes
+rainy,cool,normal,FALSE,yes
+rainy,cool,normal,TRUE,no
+overcast,cool,normal,TRUE,yes
+sunny,mild,high,FALSE,no
+sunny,cool,normal,FALSE,yes
+rainy,mild,normal,FALSE,yes
+sunny,mild,normal,TRUE,yes
+overcast,mild,high,TRUE,yes
+overcast,hot,normal,FALSE,yes
+rainy,mild,high,TRUE,no
+
+
+## 1. Aim
+To implement and compare Naïve Bayes and Decision Tree (J48) classification algorithms using WEKA based on accuracy, error rate and confusion matrix.
+
+## 2. Theory
+
+### Naïve Bayes
+Naïve Bayes is a supervised machine learning classification algorithm based on Bayes' Theorem. It calculates the probability of a record belonging to a particular class. It assumes that input attributes are conditionally independent given the class.
+
+### Decision Tree (J48)
+J48 is a supervised classification algorithm based on the C4.5 decision tree algorithm. It creates a tree structure using attributes and decision rules to classify data.
+
+### Difference
+
+| Naïve Bayes | J48 |
+|---|---|
+| Uses probability | Uses decision tree |
+| Based on Bayes' Theorem | Based on C4.5 |
+| Assumes conditional independence | Uses attribute-based splitting |
+| Produces probability-based predictions | Produces tree-based predictions |
+
+## 3. Dataset Used
+- Dataset: Weather (weather.nominal)
+- Total Instances: 14
+- Total Attributes: 5
+- Class Attribute: play
+- Class Values: Yes, No
+
+## 4. Algorithm
+
+1. Start.
+2. Open WEKA Explorer.
+3. Load the Weather dataset.
+4. Select `play` as the class attribute.
+5. Open the Classify tab.
+6. Select Naïve Bayes from the Bayes category.
+7. Choose 10-fold cross-validation.
+8. Click Start and record the results.
+9. Select J48 from the Trees category.
+10. Keep the same dataset and 10-fold cross-validation.
+11. Click Start and record the results.
+12. Compare accuracy, error rate and confusion matrices.
+13. Stop.
+
+## 5. Implementation in WEKA
+
+### A. Naïve Bayes
+
+1. Open WEKA Explorer.
+2. Load `weather.nominal`.
+3. Select `play` as the class attribute.
+4. Click Classify.
+5. Click Choose.
+6. Select `bayes → NaiveBayes`.
+7. Select Cross-validation.
+8. Set Folds to 10.
+9. Click Start.
+
+**Observed Results:**
+
+- Total Instances: 14
+- Correctly Classified: 8
+- Incorrectly Classified: 6
+- Accuracy: 57.14%
+- Error Rate: 42.86%
+
+**Confusion Matrix:**
+
+| Actual / Predicted | Yes | No |
+|---|---:|---:|
+| Yes | 7 | 2 |
+| No | 4 | 1 |
+
+### B. Decision Tree (J48)
+
+1. Stay in the Classify tab.
+2. Click Choose.
+3. Select `trees → J48`.
+4. Select Cross-validation.
+5. Set Folds to 10.
+6. Click Start.
+7. Observe the classification output.
+8. Record accuracy, error rate and confusion matrix.
+
+**Observed Results:**
+
+- Total Instances: 14
+- Correctly Classified: ______
+- Incorrectly Classified: ______
+- Accuracy: ______
+- Error Rate: ______
+
+**Confusion Matrix:**
+
+| Actual / Predicted | Yes | No |
+|---|---:|---:|
+| Yes | ____ | ____ |
+| No | ____ | ____ |
+
+## 6. Formula
+
+Error Rate:
+
+Error Rate = (Incorrectly Classified Instances / Total Instances) × 100
+
+Accuracy:
+
+Accuracy = (Correctly Classified Instances / Total Instances) × 100
+
+## 7. Comparison Table
+
+| Evaluation | Naïve Bayes | J48 |
+|---|---:|---:|
+| Total Instances | 14 | 14 |
+| Correct Predictions | 8 | ____ |
+| Incorrect Predictions | 6 | ____ |
+| Accuracy | 57.14% | ____ |
+| Error Rate | 42.86% | ____ |
+
+## 8. Result
+
+Successfully implemented Naïve Bayes and Decision Tree (J48) classification algorithms using WEKA on the Weather dataset. Both algorithms were evaluated using 10-fold cross-validation and compared based on accuracy, error rate and confusion matrix.
+
+## 9. Viva Questions
+
+**Q1. What is classification?**  
+Classification is a supervised machine learning technique used to predict categories.
+
+**Q2. What is Naïve Bayes?**  
+It is a probability-based classification algorithm based on Bayes' Theorem.
+
+**Q3. What is J48?**  
+J48 is a decision tree classification algorithm based on C4.5.
+
+**Q4. Is Naïve Bayes supervised or unsupervised?**  
+Supervised.
+
+**Q5. Is J48 supervised or unsupervised?**  
+Supervised.
+
+**Q6. What is a Decision Tree?**  
+A tree-like structure used for classification and decision-making.
+
+**Q7. What is a root node?**  
+The topmost node of a decision tree.
+
+**Q8. What is a leaf node?**  
+The final output or predicted class.
+
+**Q9. What is pruning?**  
+Removing unnecessary branches from a decision tree to reduce overfitting.
+
+**Q10. What is a confusion matrix?**  
+A table showing actual versus predicted classifications.
+
+**Q11. What is cross-validation?**  
+A technique used to evaluate a model by dividing data into training and testing subsets.
+
+**Q12. What is 10-fold cross-validation?**  
+The dataset is divided into 10 parts. Each part is used once for testing while the other nine parts are used for training.
+
+**Q13. What is accuracy?**  
+The percentage of correctly classified instances.
+
+**Q14. What is error rate?**  
+The percentage of incorrectly classified instances.
+
+**Q15. Which algorithm uses Bayes' Theorem?**  
+Naïve Bayes.
+
+**Q16. Which algorithm creates a decision tree?**  
+J48.
+
+---
+
+**Important:** Fill in the J48 results from your actual WEKA output. Do not assume its accuracy will be higher than Naïve Bayes.
