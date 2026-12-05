@@ -1,0 +1,20 @@
+@relation GlobalGadgets_Sales
+
+@attribute Sales_ID numeric
+@attribute Product {Laptop,Mobile,Headphones}
+@attribute Customer {C01,C02,C03}
+@attribute Time {January,February}
+@attribute Region {Mumbai,Pune,Delhi}
+@attribute Quantity numeric
+@attribute Sales_Amount numeric
+@attribute Profit numeric
+
+@data
+1,Laptop,C01,January,Mumbai,2,100000,?
+2,Mobile,C02,January,Pune,3,60000,?
+3,Headphones,C03,February,Delhi,5,25000,?
+4,Laptop,C02,February,Mumbai,1,50000,?
+5,Mobile,C01,February,Delhi,2,40000,?
+6,Headphones,C03,January,Pune,4,20000,?
+7,Laptop,C03,January,Delhi,3,150000,?
+8,Mobile,C02,January,Mumbai,1,20000,?
